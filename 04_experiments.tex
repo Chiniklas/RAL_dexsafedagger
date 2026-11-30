@@ -40,12 +40,13 @@ episode's failure mode.
     \captionsetup{skip=2pt}
     \includegraphics[width=\linewidth]{figures/ablation_comparison_five_panel.pdf}
     \caption{\textbf{Ablation studies.}
-    Panels (a)--(c) compare four distillation variants in terms of student lift
+    Panels (I)--(III) compare four distillation variants in terms of student lift
     success, teacher intervention rate $\beta$, and unsafe-episode rate,
     respectively, as they evolve during online distillation. Curves in panels
-    (a)--(c) correspond to vanilla DAgger (blue), vanilla SafeDAgger (orange),
-    \dexsafedagger (green), and \methodname (red). Panel (d) shows the
-    VLM-guided trajectory of the intervention operating point. Panel (e)
+    (I)--(III) correspond to vanilla DAgger (blue; ablation (a)), vanilla
+    SafeDAgger (orange; ablation (b)), \dexsafedagger (green; ablation (c)),
+    and \methodname (red; ablation (d)). Panel (IV) shows the VLM-guided
+    trajectory of the intervention operating point. Panel (V)
     reports the training-time safety--autonomy tradeoff for ablations
     (c)--(f) at checkpoints $\bullet$\,10k, $\blacksquare$\,40k,
     $\blacktriangle$\,70k, and $\blacklozenge$\,100k.}
@@ -158,30 +159,33 @@ other components and the threshold-update schedule are held fixed.
     \caption{\textbf{Per-object failure-mode decomposition during online distillation ablations.}
     We illustrate four task-specific failure modes in simulation (harmful collision, object escape, palm flipped, and hand too far) and report the aggregate unsafe rate together with its per-mode breakdown over training iterations.
     Results are shown for two objects (\texttt{windcart} and \texttt{cow}); lower is better in all plots.
-    Curves correspond to four distillation variants: blue, Vanilla DAgger\cite{ross2011reduction};
-    orange, Vanilla SafeDAgger\cite{zhang2016query}; green, \dexsafedagger;
-    and red, \methodname.}
+    Curve mapping: (a) Vanilla DAgger\cite{ross2011reduction}, blue; (b) Vanilla SafeDAgger\cite{zhang2016query}, orange;
+    (c) \dexsafedagger, green; and (d) \methodname, red.}
     \label{fig:failure_modes}
     \vspace{-0.8em}
 \end{figure*}
 
 We first address question~(i) by examining the distillation behavior in
-Fig.~\ref{fig:ablation}. Ablations (a)--(d) achieve comparable final lift success
-(left), consistent with the intervention policy's focus on safety rather than task success. Unlike
-Vanilla DAgger ($\beta=0$), the three intervention variants reduce teacher intervention as the student
-improves (middle). They reduce early unsafe episodes by approximately 80\% relative to Vanilla DAgger and
-remain below 20\% throughout distillation, with \methodname achieving the lowest rate overall (right).
+Fig.~\ref{fig:ablation}. The four methods, corresponding to ablations
+(a)--(d), achieve comparable final lift success in
+Fig.~\ref{fig:ablation}(I), indicating that the safety improvements are not
+obtained by sacrificing task performance. Fig.~\ref{fig:ablation}(II) shows that, unlike
+Vanilla DAgger ($\beta=0$), the three intervention variants reduce teacher
+intervention as the student improves. As shown in
+Fig.~\ref{fig:ablation}(III), they reduce early unsafe episodes by approximately
+80\% relative to Vanilla DAgger and remain below 20\% throughout distillation,
+with \methodname achieving the lowest rate overall.
 
 We address question~(ii) by comparing ablation (b), which uses disagreement alone,
 with ablation (c), which adds success-value prediction
 while retaining the same RL teacher and stationary intervention policy. The combined gate
 intervenes in low-predicted-success states missed by disagreement alone, reducing the average
-unsafe-episode rate by about 7.5 percentage points and limiting collision and object-escape
-failures without sacrificing task performance. Its unsafe rate approaches the teacher's
-average ($\approx 12\%$) by the end of training and reaches a minimum of approximately 8\%.
+unsafe-episode rate by about 4.8 percentage points and limiting collision and object-escape
+failures without sacrificing task performance. The unsafe rate of \dexsafedagger approaches
+the teacher's average (11.4\%) by the end of training and reaches a minimum of 7.5\%.
 Fig.~\ref{fig:failure_modes} further shows that harmful collisions and object
-escape dominate unsafe episodes. Compared with Vanilla DAgger, all three
-intervention variants suppress both failure modes, particularly their early
+escape dominate unsafe episodes. Compared with Vanilla DAgger (ablation (a)), all three
+intervention variants (ablations (b)--(d)) suppress both failure modes, particularly their early
 spikes, demonstrating that teacher intervention limits unsafe exploration
 during the initial distillation phase.
 
@@ -202,9 +206,6 @@ performance-curriculum adaptation, to semantics-guided LLM adaptation, and
 finally to our VLM-guided recipe. This controlled ladder isolates the
 contributions of feedback-based threshold adaptation, semantic reasoning, and
 visual context.
-Fig.~\ref{fig:safety_autonomy_trajectory} further shows that \methodname
-generally maintains a lower unsafe-episode rate at comparable levels of student
-autonomy.
 As shown in Table~\ref{tab:ablation_studies}, VLM-guided adaptive intervention
 consistently achieves the highest lift success and the lowest
 unsafe rate across the evaluated objects. Both LLM-guided and curriculum-based
@@ -212,7 +213,7 @@ adaptation improve overall safety, but neither matches the full VLM-guided
 recipe. The curriculum-based intervention also incurs a small reduction in
 lift success.
 
-In addition, Fig.~\ref{fig:safety_autonomy_trajectory}(e) shows that all four
+In addition, Fig.~\ref{fig:safety_autonomy_trajectory}(V) shows that all four
 ablations exhibit an overall lower-right trend as distillation progresses:
 student autonomy increases while the unsafe-episode rate decreases. This trend
 is consistent with the student progressively assuming greater control as its

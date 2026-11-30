@@ -1,0 +1,26 @@
+Dear Editor-in-Chief of IEEE Robotics and Automation Letters,
+
+We are pleased to submit a substantially revised version of our manuscript, "VLM-DexSafeDagger: VLM-Guided Intervention Policy Towards Safer Visuomotor Skill Distillation," for consideration for publication in IEEE Robotics and Automation Letters (RA-L).
+
+This manuscript is a revised version of the previously rejected RA-L submission 26-3841 (version 2). We have linked the previous submission in PaperCept and included a detailed point-by-point response together with a highlighted version of the revised manuscript.
+
+We sincerely thank the Associate Editor and reviewers for their careful assessment and constructive feedback. We have completed a major revision of the manuscript in the following four main areas:
+
+- detailed the teacher-policy training pipeline by providing the exact reward equations, parameter values, reward scaling, and termination and timeout treatment;
+
+- clarified baseline fairness by documenting how the DexTrAH/FABRICS controller was adapted and retuned for our hardware; separately, we decided to remove the RL teacher-training contribution claim to ensure that the stated contributions remain fully supported by the presented evidence;
+
+- resolved inconsistencies in the reported results and clarified ambiguities in the evaluation scope to ensure consistent interpretation across the manuscript;
+
+- provided stronger evidence for VLM-guided adaptation through additional ablation and safety-autonomy analyses, while limiting our claims to the randomized visual conditions and four task-specific unsafe-event categories evaluated in this study.
+
+The manuscript is original, has not been published, and is not under consideration elsewhere. All authors have approved the manuscript and its submission to RA-L.
+
+Thank you for your time and consideration.
+
+Sincerely,
+
+Chi Zhang
+On behalf of all co-authors
+Technical University of Munich
+chi97.zhang@tum.de
